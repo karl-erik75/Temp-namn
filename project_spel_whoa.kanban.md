@@ -6,16 +6,8 @@
 
 ## todo
 
-#### gjör så att man kan jaga efter djur
-<!-- id: task-1793873674615-131 -->
-<!-- priority: low -->
-
 #### gjör så att man kan slås med andra personer
 <!-- id: task-1793873707564-150 -->
-
-#### gjör så attm na kna jaga!
-<!-- id: task-1795512655543-94 -->
-<!-- workload: hard -->
 
 #### gjör så att det fins olika öar som man kan åka till med båten
 <!-- id: task-1794479393511-454 -->
@@ -28,8 +20,12 @@
 
 ## jobbas med
 
-#### gjör klart alla affärerna altså  butiken!
-<!-- id: task-1795512636660-60 -->
+#### gjör så attm na kna jaga!
+<!-- id: task-1795512655543-94 -->
+<!-- workload: hard -->
+
+#### gjör så att man kan jaga efter djur
+<!-- id: task-1793873674615-131 -->
 <!-- priority: low -->
 
 ## klart
@@ -39,6 +35,10 @@
 början(namn ålder kön ock information)
 <!-- priority: low -->
 <!-- workload: easy -->
+
+#### gjör klart alla affärerna altså  butiken!
+<!-- id: task-1795512636660-60 -->
+<!-- priority: low -->
 
 #### gjör så att man kan sköpe  båtar (fiske båt + ro båt + krigs skep)
 <!-- id: task-1793873592948-70 -->

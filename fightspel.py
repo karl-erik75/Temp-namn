@@ -1,17 +1,54 @@
 import time
 global namn
-global kön6
 global land
 land = True
 import random
 global age
 global kr
+
+
 loop = True 
+#båtar
+#---------------------------------------------------------------------------------------------
 ro_båt = False
 fiske_båt = False
 small_krigs_skep = False
+#---------------------------------------------------------------------------------------------
 kr = 7
-#saker (kommer att sortera snart, karnse)
+#fiske spön
+#---------------------------------------------------------------------------------------------
+global spö_bg
+global spö_ny
+global spö_prem
+spö_bg = False
+spö_ny = False
+spö_perm = True
+#---------------------------------------------------------------------------------------------
+def läs_int(prompt="Ange ett heltal: "):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Inte ett heltal. Försök igen.")
+#---------------------------------------------------------------------------------------------
+global svärd
+svärd = False
+global knivar
+knivar = False
+global spjut
+spjut = False
+global pilbåge
+pilbåge = False
+global flintlock
+flintlock = False
+global musket
+musket = False
+global blunderbuss
+blunderbuss = False
+
+
+#saker (kommer att sortera snart/karnse)
+
 #-----------------------------------------------------------------------
 def start():
     global styrka
@@ -125,33 +162,38 @@ def start_event():
 def hem_by_fråga():
     print("\033c", end="")
     input("du vill aldrig gå tillbaka igen! du välger att fly och starta ett nyt liv!")
-    åka = input("vart vill du gå nu? skriv (karta) om du vill see vart man kan gå ")
-    if åka == "karta":
-        åka = input("du kan gå till (affären) eller skafa (jobb)🤮 ")
-        if åka == "affären":
-            print("du tänkte gå till affären fast du mins att du är fattig så du välger att gå tillbaka ")
-            åka = input("du kan gå ock skaffa ett (jobb)🤮 ")
+    while True:
+        åka = input("vart vill du gå nu? skriv (karta) om du vill see vart man kan gå ")
+        if åka == "karta":
+            åka = input("du kan gå till (affären) eller skafa (jobb)🤮 ")
+            if åka == "affären":
+                print("du tänkte gå till affären fast du mins att du är fattig så du välger att gå tillbaka ")
+                åka = input("du kan gå ock skaffa ett (jobb)🤮 ")
+                intro()
+                if åka == "jobb":
+                    intro()
+            elif åka == "jobb":
+                intro()   
+
+            else:
+                input("skriv bara det som fins i parateserna")
+                
+        elif åka == "jobb":
             intro()
+
+
+        elif åka == "affären":
+            print("du tänkte gå till affären fast du mins att du är fattig så du välger att gå tillbaka")
+            åka = input("du kan gå och skaffa ett (jobb)🤮 ")
             if åka == "jobb":
                 intro()
 
+            else:
+                print("skriv bara det som fins inom parenteserna")
+
 
         else:
-            input("du valde skafa ett jobb")
-            intro()
-
-
-
-    elif åka == "affären":
-        print("du tänkte gå till affären fast du mins att du är fattig så du välger att gå tillbaka")
-        åka = input("du kan gå och skaffa ett (jobb)🤮 ")
-        if åka == "jobb":
-            intro()
-
-
-    else:
-        input("du valde att skafa ett jobb🤮 ")
-        intro()
+            input("skriv bara det som fins inom parenteserna")           
 #-----------------------------------------------------------------------
 
 #-----------------------------------------------------------------------
@@ -259,17 +301,40 @@ def båt_affär1():
 def general_store1():
     print("\033c", end="")
     while True:
+        #globals
+        #------------------------------
+        global bandage
+        global första_hjälpen
+        global spjut
+        global knivar
+        global svärd
+        global pilbåge
+        global flintlock
+        global musket
+        global blunderbuss
+        global spö_perm
+        global spö_ny
+        global spö_bg
+        #------------------------------
         global kr
         print("du har", kr)
         fråga = input("vad söker du efter (läkemedel), (vapen), (fiske spö), (krut vapen) eller (övriga grejer) skriv (bak) om du vill till baka")
-        #-------------------------------------------------------------------------------------------
+        #-----------------------------
+        #--------------------------------------------------------------
         if fråga == "läkemdel":
             fråga2 = input("inom läkemdlet så kan du sköpa (bandage)(första hjälpen) (bak) om du vill till baka ")
             if fråga2 == "bandage":
                 fråga3 = input("är du säker du vill köpa bandage för 5 styk `den läker 25 hp av dit 100 hp  (ja) eller (nej) ")
                 if fråga3 == "ja":
                      #-----------------------------------------------
-                    print("snart")
+                    multi1 = läs_int ("hur många vill du köpa: ")
+                    kostnad = multi1 * 5
+                    if kostnad > kr:
+                        input("du har inte nog mycket pengar för att köpa så många")
+                    else:
+                        print("du har köpt", multi1, "styck bandage")
+                        bandage += multi1
+                        kr -= kostnad
                      #-----------------------------------------------
 
 
@@ -278,7 +343,14 @@ def general_store1():
                 fråga3 = input("är du säker att du vill köpa första hjälpen för 25 styck `den läker 80hp av dit 100 hp`(ja) eller (nej) ")
                 if fråga3 == "ja":
                  #-----------------------------------------------
-                    print("snart")
+                    multi2 = läs_int ("hur många vill du köpa: ")
+                    kostnad = multi2 * 25
+                    if kostnad > kr:
+                        input("du har inte nog mycket pengar för att köpa så många")
+                    else:
+                        print("du har köpt", multi2, "styck första hjälpen")
+                        första_hjälpen += multi2
+                        kr -= kostnad
                  #-----------------------------------------------
 
             elif fråga2 == "bak":
@@ -287,17 +359,25 @@ def general_store1():
         #-------------------------------------------------------------------------------------------
         elif fråga == "vapen":
             fråga2 = input("dom vapen som fins är (spjut), (svärd), (kniv), (pilbåge) skriv (bak) om du vill till baka")
+            #---------------------------------------------------------------------------------------------
             if fråga2 == "spjut":
                 fråga3 = input("är du säker du vill köpa ett spjut som  kostar 20 styck och gör 25 skada i slag och 40 skada om kastat (ja) eller (nej) ")
                 if fråga3 == "ja":
                  #-----------------------------------------------
-                   print("snart")
+                    multi3 = läs_int ("hur många vill du köpa: ")
+                    kostnad = multi3 * 20
+                    if kostnad > kr:
+                        input("du har inte nog mycket pengar för att köpa så många")
+                    else:
+                        print("du har köpt", multi3, "styck spjut")
+                        spjut += multi3
+                        kr -= kostnad
                  #-----------------------------------------------
             #---------------------------------------------------------------------------------------------
             elif fråga2 == "svärd":
                 fråga3 = input("är du säker du vill köpa ett svärd som  kostar 40 och gör 30 skada (ja) eller (nej) ")
                 if fråga3 == "ja":
-                
+                #-----------------------------------------------
                     if svärd == False and kr >= 40:
                         svärd = True
                         kr -= 40
@@ -310,17 +390,26 @@ def general_store1():
                 elif fråga3 == "nej":
                     input("du valde att inte köpa något")
                     print("\033c", end="")
+                #-----------------------------------------------
             #---------------------------------------------------------------------------------------------
             elif fråga2 == "kniv":
                 fråga3 = input("vill du köpa en kniv för 10 styck och gör 10 skada i slag och 15 kastat (ja) eller (nej) ")
                 if fråga3 == "ja":
                  #-----------------------------------------------
-                    print("snart")
+                    multi4 = läs_int ("hur många vill du köpa: ")
+                    kostnad = multi4 * 10
+                    if kostnad > kr:
+                        input("du har inte nog mycket pengar för att köpa så många")
+                    else:
+                        print("du har köpt", multi4, "styck knivar")
+                        knivar += multi4
+                        kr -= kostnad
                  #-----------------------------------------------
             #---------------------------------------------------------------------------------------------
             elif fråga2 == "pilbäge":
                 fråga3 = input("är du säker du vill köpa en pilbåge för 50 som gör 25 skade pär skott (ja) eller (nej) ")
                 if fråga3 == "ja":
+                    #-----------------------------------------------
                 
                     if pilbåge == False and kr >= 50:
                         kr -=50
@@ -332,7 +421,7 @@ def general_store1():
                     else:
                         input("du har för lite pengar du behöver mins 50")
                         print("\033c", end="")
-
+                    #-----------------------------------------------
                     
 
                 elif fråga3 == "nej":
@@ -385,7 +474,7 @@ def general_store1():
                 fråga3 = input("är du säker du vill köpa ett premium fiske spå för 150 kr?( ja) eller (nej) ")
                 if fråga3 == "ja":
                 
-                    if spö_prem == False and kr >= 150:
+                    if spö_perm == False and kr >= 150:
                         kr -= 150
                         spö_perm = True
                         print("du äger ett premium fiske spö nu!")
@@ -470,6 +559,8 @@ def general_store1():
                 input("du valde att inte köpa något")
                 print("\033c", end="")        
         #-------------------------------------------------------------------------------------------
+        elif fråga == "baka":
+            fråga_land1()
 #-----------------------------------------------------------------------
 
 
@@ -483,33 +574,85 @@ def general_store1():
 
 #-----------------------------------------------------------------------
 def fråga_land1():
-    while True:
-        frå = input("var vill du gå nu? skriv (karta) för att se vart du kan gå")
-        if frå == "karta":
-            frå = input("du kan skriva (affär), (arbete), (båt affär), (lager), (försäljare)")
+    
+    frå = input("var vill du gå nu? skriv (karta) för att se vart du kan gå")
+    
+    if frå == "karta":
+        frå = input("du kan skriva (affär), (arbete), (båt affär), (lager), (försäljare)")
+    
+    elif frå == "affär":
+        general_store1()
         
-        elif frå == "affär":
-            general_store1()
 
+    elif frå == "båt affär":
+        båt_affär1()
+
+    elif frå == "arbete":
+        print("inte klar")
+
+    elif frå == "lager":
+        lager()
+
+    elif frå == "försäljare":
+        print("wip")
+
+    else:
+        print("du skrev något fell skriv bara det som fins inom parenteserna!")
+        fråga_land1()
+        
+        if frå == "affär":
+            general_store1()
+            
+    
         elif frå == "båt affär":
             båt_affär1()
-
+    
         elif frå == "arbete":
             print("inte klar")
-
+    
         elif frå == "lager":
-            print("wip")
-
+            lager()
+    
         elif frå == "försäljare":
             print("wip")
-
+    
         else:
             print("du skrev något fell skriv bara det som fins inom parenteserna!")
+            fråga_land1()
 
     
 
 
+def lager():
+    print("i dit lager så har du")
+    print (bandage, "st bandage")
+    print (första_hjälpen, "st bandage")
+    print (spjut, "st pjut")
+    print (knivar, "st bandage")
+    if svärd == True:
+        print ("du har ett svärd")
+
+        
+    if pilbåge == True:
+            print ("du har en pilbåge")
     
+    if flintlock == True:
+            print ("du har en flintlock")
+    
+    if musket == True:
+            print ("du har en musket")
+    
+    if blunderbuss == True:
+            print ("du har en blunderbuss")
+    
+    if spö_perm == True:
+            print ("du har ett premium fiske spö")
+    
+    if spö_ny == True:
+            print ("du har ett nyt fiske spö")
+    
+    if spö_bg == True:
+            print ("du har ett bagagnad fiske spö")
 
 
     
@@ -543,21 +686,19 @@ while loop == True:
     #-----------------------------------------------------------------------
     fråga11 = True
     print("\033c", end="")
-    namn = input("Vad vill du heta? ")
+    namn = input("Vad vill du heta: ")
 
     while fråga11 == True:
-        age = int(input("vilken ålder vill du vara? "))
-
-        kön = input("vill du vara man eller kvinna? ")
-
+        age = läs_int ("hur gamal vill du vara: ")
         if age < 14 or age > 100:
             print("(du måste vara melan 14 och 100)")
 
-        fråga11 = False
-        loop = False
-    else:
-        
-        start()
+    
+    
+        else:
+            fråga11 = False
+            loop = False
+            start()
     #-----------------------------------------------------------------------
 
 print("SLUT")
