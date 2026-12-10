@@ -475,7 +475,7 @@ def djur_jaga():
 
             else:
                 input("du har ingeting att jaga med, du kan bara navända en musket")
-                print("\033c", end="")
+                fråga_land1()
 
 
     
@@ -513,24 +513,31 @@ def plundra():
     if blunder == "vuxen":
         print("du ska råna någon nu!")
 
-        vap_vall = input("vad vill du använda? (krut vapen) eller (vapen)")
+        print("vad vill du använda?")
 
-        if vap_vall == "vapen":
+    while True:
+
+        print("din tur! vad vill du använda?")
+        vap_val = input("vill du använda (händer), (svärd) eller (flintlock) ")
+        
+        
+
+
+        
             
 
 
-        elif vap_vall == "krut vapen":
 
 
 
 
 
-    elif blunder == "barn":
-        print("hur vågar du?")
-        plundra()
 
 
 
+
+def enemy():
+    print("hej!!")
 
     
 
@@ -566,7 +573,7 @@ while loop == True:
     namn = input("Vad vill du heta: ")
 
     while fråga11 == True:
-        age = läs_int ("hur gamal vill du vara: ")
+        age = läs_int ("hur gammal vill du vara: ")
         if age < 14 or age > 100:
             print("(du måste vara melan 14 och 100)")
 
@@ -575,7 +582,7 @@ while loop == True:
         else:
             print("\033c", end="")
             print("du är en pirat i 1760 talet och du behöver göra pengar!")
-            print("du ägger inget förutom 1500 pengar")
+            print("du ägger inget förutom 1000 pengar")
             fråga11 = False
             loop = False
             fråga_land1()
